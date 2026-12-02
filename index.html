@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0e6">
+  <title>For Rohit, with all my love</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f0e6;
+      --ink: #27392e;
+      --muted: #647064;
+      --berry: #a64e58;
+      --rose: #e7b6aa;
+      --gold: #c99a54;
+      --cream: #fffaf1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .opening {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 15% 15%, #e8c9b6 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #d9b6a8 0, transparent 38%),
+        var(--paper);
+      transition: opacity 800ms ease, visibility 800ms ease;
+    }
+
+    .opening::before,
+    .opening::after {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(39, 57, 46, .12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .opening::before { top: -150px; left: -100px; }
+    .opening::after { right: -120px; bottom: -180px; width: 390px; height: 390px; }
+
+    .opening-card {
+      position: relative;
+      width: min(100%, 470px);
+      padding: clamp(35px, 8vw, 64px) 28px;
+      border: 1px solid rgba(39, 57, 46, .16);
+      background: rgba(255, 250, 241, .82);
+      box-shadow: 0 24px 80px rgba(66, 49, 37, .1);
+      text-align: center;
+      animation: float-in 900ms both;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--berry);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .seal {
+      display: grid;
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 25px;
+      place-items: center;
+      border: 1px solid rgba(166, 78, 88, .42);
+      border-radius: 50%;
+      color: var(--berry);
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+    }
+
+    .opening h1,
+    .hero h2,
+    .letter h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .opening h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      line-height: 1.04;
+    }
+
+    .opening-copy {
+      max-width: 290px;
+      margin: 18px auto 28px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .open-button,
+    .wish-button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 2px;
+      background: var(--ink);
+      color: white;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 650;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .open-button:hover,
+    .wish-button:hover { transform: translateY(-2px); background: #3b5745; }
+
+    .open-button:focus-visible,
+    .wish-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .opening.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    main { overflow: hidden; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 88vh;
+      align-items: center;
+      padding: 100px 24px 80px;
+      background:
+        radial-gradient(ellipse at 82% 17%, rgba(231, 182, 170, .48), transparent 32%),
+        radial-gradient(ellipse at 12% 90%, rgba(201, 154, 84, .16), transparent 30%);
+      text-align: center;
+    }
+
+    .hero-inner { width: min(100%, 760px); margin: 0 auto; }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(3.35rem, 11vw, 7.4rem);
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .hero h2 span {
+      display: block;
+      color: var(--berry);
+      font-style: italic;
+    }
+
+    .hero-note {
+      max-width: 490px;
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      line-height: 1.7;
+    }
+
+    .scroll-note {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .scroll-note::after {
+      display: block;
+      width: 1px;
+      height: 30px;
+      margin: 12px auto 0;
+      background: var(--gold);
+      content: "";
+    }
+
+    .photo-memory {
+      width: min(100% - 48px, 860px);
+      margin: 0 auto;
+      padding: 18px 0 34px;
+      text-align: center;
+    }
+
+    .photo-memory img {
+      display: block;
+      width: 100%;
+      max-height: 570px;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center 42%;
+      box-shadow: 0 18px 55px rgba(66, 49, 37, .16);
+    }
+
+    .photo-memory figcaption {
+      margin-top: 20px;
+      color: var(--berry);
+      font-family: Georgia, serif;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-style: italic;
+    }
+
+    .section-title {
+      margin: 0 auto 48px;
+      font-family: Georgia, serif;
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 400;
+      text-align: center;
+    }
+
+    .birthday {
+      padding: 96px 24px 105px;
+      text-align: center;
+    }
+
+    .cake {
+      position: relative;
+      width: 145px;
+      height: 105px;
+      margin: 42px auto 27px;
+    }
+
+    .cake-top {
+      position: absolute;
+      z-index: 1;
+      top: 26px;
+      left: 3px;
+      width: 139px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f3d9bd;
+    }
+
+    .cake-body {
+      position: absolute;
+      top: 39px;
+      left: 5px;
+      width: 135px;
+      height: 58px;
+      border-radius: 0 0 10px 10px;
+      background: #d78c75;
+    }
+
+    .cake-body::after {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: #f3d9bd;
+      content: "";
+    }
+
+    .candle {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 68px;
+      width: 9px;
+      height: 37px;
+      border-radius: 4px 4px 1px 1px;
+      background: repeating-linear-gradient(135deg, #fff5e3 0 5px, #b85d62 5px 8px);
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: -3px;
+      width: 15px;
+      height: 19px;
+      border-radius: 50% 50% 45% 45%;
+      background: #f0ad42;
+      box-shadow: 0 0 19px rgba(240, 173, 66, .7);
+      transform-origin: 50% 100%;
+      animation: flicker 700ms ease-in-out infinite alternate;
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+
+    .cake.is-wished .flame { opacity: 0; transform: scale(.2) translateY(8px); }
+
+    .birthday-line {
+      max-width: 550px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+
+    .wish-button { background: var(--berry); }
+    .wish-button:hover { background: #873e48; }
+    .wish-button:disabled { cursor: default; opacity: .8; transform: none; }
+
+    .wish-message {
+      min-height: 28px;
+      margin: 19px 0 0;
+      color: var(--berry);
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    .letter-wrap {
+      padding: 24px;
+      background: #ecdfcf;
+    }
+
+    .letter {
+      width: min(100%, 740px);
+      margin: 0 auto;
+      padding: clamp(35px, 8vw, 74px);
+      border: 1px solid rgba(39, 57, 46, .16);
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .letter h3 {
+      margin: 0 0 22px;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+    }
+
+    .letter p:not(.eyebrow) {
+      margin: 0 auto 18px;
+      color: #536054;
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+
+    .signature {
+      margin: 30px 0 0 !important;
+      color: var(--berry) !important;
+      font-size: 1.35rem !important;
+      font-style: italic;
+    }
+
+    footer {
+      padding: 26px 20px;
+      color: var(--muted);
+      font-size: .77rem;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      z-index: 8;
+      top: -15px;
+      left: var(--left);
+      width: 9px;
+      height: 14px;
+      pointer-events: none;
+      background: var(--color);
+      animation: fall var(--duration) linear forwards;
+    }
+
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes flicker {
+      from { transform: rotate(-5deg) scale(.96); }
+      to { transform: rotate(5deg) scale(1.04); }
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); opacity: .8; }
+    }
+
+    @media (max-width: 650px) {
+      .hero { min-height: 80vh; }
+      .birthday { padding: 78px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="opening" id="opening" aria-labelledby="opening-title">
+    <div class="opening-card">
+      <p class="eyebrow">A little something for you</p>
+      <div class="seal" aria-hidden="true">R</div>
+      <h1 id="opening-title">For Rohit</h1>
+      <p class="opening-copy">One very special birthday. One very special person. Open when you're ready.</p>
+      <button class="open-button" id="open-button" type="button">
+        Open your surprise <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+
+  <main>
+    <section class="hero" aria-labelledby="birthday-title">
+      <div class="hero-inner">
+        <p class="eyebrow">To my favorite person</p>
+        <h2 id="birthday-title" tabindex="-1">Happy Birthday <span>Rohit.</span></h2>
+        <p class="hero-note">Four years with the man who calls me his Bakri, cheers me on, and makes me feel loved in a hundred little ways.</p>
+      </div>
+      <span class="scroll-note" aria-hidden="true">A note for you</span>
+    </section>
+
+    <figure class="photo-memory">
+      <img src="IMG_4880.JPG" alt="Rohit smiling by the sea">
+      <figcaption>One of my favorite photos of you.</figcaption>
+    </figure>
+
+    <section class="birthday" aria-labelledby="wish-title">
+      <p class="eyebrow">Make a birthday wish</p>
+      <h2 class="section-title" id="wish-title">Here's to your next chapter</h2>
+      <p class="birthday-line">May this new decade bring you all the joy, adventures, and little everyday moments you deserve. Close your eyes and make a wish, birthday boy.</p>
+      <div class="cake" id="cake" role="img" aria-label="A little birthday cake with a lit candle">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="cake-top"></div>
+        <div class="cake-body"></div>
+      </div>
+      <button class="wish-button" id="wish-button" type="button">Make a wish <span aria-hidden="true">✦</span></button>
+      <p class="wish-message" id="wish-message" aria-live="polite"></p>
+    </section>
+
+    <section class="letter-wrap" aria-label="A birthday letter">
+      <div class="letter">
+        <p class="eyebrow">Just between us</p>
+        <h3>My dear Rohit,</h3>
+        <p>Happy birthday, my love. You make sure I know when you've reached the office, call me your Bakri, and show me how much you love me in all the thoughtful things you do.</p>
+        <p>Thank you for getting me to the gym in the mornings, cheering me on with my studies, making the nuts-and-seeds mix for my breakfast pudding, and always taking my best pictures. You keep helping me become a better version of myself, and you make me feel loved every step of the way. Four years in, I still feel so lucky that we're doing life together.</p>
+        <p class="signature">All my love, always ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with love, just for you · Happy Birthday, Rohit</footer>
+
+  <script>
+    const opening = document.getElementById("opening");
+    const openButton = document.getElementById("open-button");
+    const wishButton = document.getElementById("wish-button");
+    const wishMessage = document.getElementById("wish-message");
+    const cake = document.getElementById("cake");
+
+    function celebrate() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const colors = ["#a64e58", "#e7b6aa", "#c99a54", "#657b61", "#f7f0e6"];
+      for (let index = 0; index < 70; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.setAttribute("aria-hidden", "true");
+        piece.style.setProperty("--left", `${Math.random() * 100}vw`);
+        piece.style.setProperty("--drift", `${Math.random() * 180 - 90}px`);
+        piece.style.setProperty("--duration", `${2.5 + Math.random() * 2.5}s`);
+        piece.style.setProperty("--color", colors[index % colors.length]);
+        document.body.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 5200);
+      }
+    }
+
+    openButton.addEventListener("click", () => {
+      opening.classList.add("is-open");
+      celebrate();
+      window.setTimeout(() => document.getElementById("birthday-title").focus(), 850);
+    });
+
+    wishButton.addEventListener("click", () => {
+      cake.classList.add("is-wished");
+      wishButton.disabled = true;
+      wishButton.innerHTML = "Wish sent <span aria-hidden=\"true\">♡</span>";
+      wishMessage.textContent = "May it come true—and may the year ahead be wonderful.";
+      celebrate();
+    });
+  </script>
+</body>
+</html>
